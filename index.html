@@ -13,7 +13,7 @@
 <title>Адвент-календарь</title>
 <script>
 (function () {
-  var CURRENT_VERSION = "1796297710";
+  var CURRENT_VERSION = "1796297883";
   fetch('version.json?t=' + Date.now(), { cache: 'no-store' })
     .then(function (r) { return r.json(); })
     .then(function (data) {
@@ -138,7 +138,7 @@
     background-size: cover; background-position: center;
     color: rgba(255,253,246,0.9);
     transform: scale(0.8); opacity: 0.7;
-    transition: transform 0.4s ease 0.22s, opacity 0.4s ease 0.22s;
+    transition: transform 0.6s cubic-bezier(.2,.8,.3,1) 0.2s, opacity 0.6s ease 0.2s;
   }
   .door.flip .door-peek, .door.opened .door-peek { transform: scale(1); opacity: 1; }
   .door-cell.featured .door-peek { font-size: 30px; }
@@ -172,16 +172,20 @@
     50%     { box-shadow: 0 0 0 7px rgba(201,162,39,0), 1px 3px 7px rgba(43,64,62,0.14); }
   }
   .door.locked .door-flap { filter: brightness(0.9) saturate(0.85); }
+  /* Дверца: небольшой «подъём», плавный размах и мягкая посадка без рывков */
   @keyframes doorOpen {
     0%   { transform: rotateY(0deg) scale(1); }
-    55%  { transform: rotateY(-126deg) scale(1.05); }
-    78%  { transform: rotateY(-98deg) scale(0.97); }
+    18%  { transform: rotateY(-8deg) scale(1.04); }
+    62%  { transform: rotateY(-116deg) scale(1.03); }
+    82%  { transform: rotateY(-104deg) scale(1.005); }
     100% { transform: rotateY(-108deg) scale(1); }
   }
   .door.flip .door-flap {
-    animation: doorOpen 0.75s cubic-bezier(.25,.85,.35,1) forwards;
+    animation: doorOpen 1.05s cubic-bezier(.33,.1,.25,1) forwards;
     box-shadow: 12px 5px 20px rgba(43,64,62,0.3);
+    transition: box-shadow 0.5s ease;
   }
+  .door-flap { will-change: transform; }
   .door.opened .door-flap {
     transform: rotateY(-108deg);
     box-shadow: 12px 5px 20px rgba(43,64,62,0.3);
@@ -217,9 +221,19 @@
 
   .modal-backdrop {
     position: fixed; inset: 0; background: rgba(43, 64, 62, 0.45); backdrop-filter: blur(6px);
-    display: none; align-items: center; justify-content: center; z-index: 10; padding: 20px;
+    display: flex; align-items: center; justify-content: center; z-index: 10; padding: 20px;
+    opacity: 0; visibility: hidden; pointer-events: none;
+    transition: opacity 0.45s ease, visibility 0s linear 0.45s;
   }
-  .modal-backdrop.open { display: flex; }
+  .modal-backdrop.open {
+    opacity: 1; visibility: visible; pointer-events: auto;
+    transition: opacity 0.45s ease, visibility 0s;
+  }
+  .modal-backdrop .modal-card {
+    transform: translateY(18px) scale(0.94);
+    transition: transform 0.55s cubic-bezier(.2,.9,.3,1.08);
+  }
+  .modal-backdrop.open .modal-card { transform: none; }
   .modal-card {
     width: 100%; max-width: 360px;
     background-image: linear-gradient(rgba(20,26,24,0.55), rgba(20,26,24,0.68)), url('cats/peek-bg.jpg');
@@ -263,6 +277,8 @@
   @media (prefers-reduced-motion: reduce) {
     .snow-layer { display: none; }
     .door.today .door-flap { animation: none; }
+    .door.flip .door-flap { animation-duration: 0.01s; }
+    .modal-backdrop, .modal-backdrop .modal-card { transition-duration: 0.01s; }
   }
 </style>
 </head>
@@ -574,13 +590,25 @@ function renderGrid() {
       }
       if (btn.classList.contains("flip")) return; // защита от двойного нажатия
       btn.classList.add("flip");
+      btn.classList.remove("today");
+      // Окошко с текстом плавно проявляется, пока дверца ещё достворачивается;
+      // сетку не перерисовываем — меняем только эту дверцу, поэтому нет вспышки
       setTimeout(() => {
         openedDays.add(s.day);
         saveOpenedDays();
         updateProgress();
         openModal(s.day);
-        renderGrid();
-      }, 760);
+      }, 800);
+      setTimeout(() => {
+        btn.classList.remove("flip");
+        btn.classList.add("opened");
+        if (!btn.querySelector(".door-glow")) {
+          const glow = document.createElement("span");
+          glow.className = "door-glow";
+          btn.querySelector(".door-peek").appendChild(glow);
+        }
+        btn.setAttribute("aria-label", `${s.day} декабря, открыто`);
+      }, 1100);
     });
 
     cell.appendChild(btn);
