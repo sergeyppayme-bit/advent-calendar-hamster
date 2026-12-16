@@ -13,7 +13,7 @@
 <title>Адвент-календарь</title>
 <script>
 (function () {
-  var CURRENT_VERSION = "1796803678";
+  var CURRENT_VERSION = "1797400413";
   fetch('version.json?t=' + Date.now(), { cache: 'no-store' })
     .then(function (r) { return r.json(); })
     .then(function (data) {
@@ -361,8 +361,8 @@ const TOTAL_DAYS = LAST_DAY - FIRST_DAY + 1; // 14
 const GIFTS = {
   // Пт 18 — первый день календаря
   18: { title: "Сертификат в Bloom", caption: "Подарок для тебя в Bloom — выбирай всё, что душе угодно 🌸" },
-  // Сб 19 — мастер-класс в этот же день
-  19: { title: "Мастер-класс: ёлочные игрушки", caption: "Сегодня лепим ёлочные игрушки из глины — вдвоём! Украсим наш Новый год своими руками 🎄\nВремя и место — у меня, просто будь готова." },
+  // Сб 19 — мастер-класс 19-го с 14:30 до 16:00; окошко открывается уже 18-го (UNLOCK_OVERRIDE)
+  19: { type: "photo", mediaUrl: "media/day19.jpg", title: "Мастер-класс: ёлочные игрушки", caption: "19 декабря с 14:30 до 16:00 лепим ёлочные игрушки из глины — вдвоём! Украсим наш Новый год своими руками 🎄\nАдрес — у меня, просто будь готова." },
   // Вс 20 — утро выходного
   20: { title: "Завтрак в постель", caption: "Сегодня ты ничего не делаешь: завтрак подаю я. Лежи и жди кофе ☕🥞" },
   // Пн 21
@@ -410,8 +410,12 @@ function currentDate() {
   return fakeToday ? new Date(fakeToday) : new Date();
 }
 
+// Особые даты открытия: окошко дня 19 открывается уже 18 декабря
+// (мастер-класс 19-го в 14:30 — чтобы она заранее знала о нём)
+const UNLOCK_OVERRIDE = { 19: 18 };
+
 function getUnlockDate(day) {
-  return new Date(YEAR, 11, day);
+  return new Date(YEAR, 11, UNLOCK_OVERRIDE[day] || day);
 }
 
 function daysUntil(day) {
