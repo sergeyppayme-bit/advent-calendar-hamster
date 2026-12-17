@@ -13,7 +13,7 @@
 <title>Адвент-календарь</title>
 <script>
 (function () {
-  var CURRENT_VERSION = "1797515617";
+  var CURRENT_VERSION = "1797517064";
   fetch('version.json?t=' + Date.now(), { cache: 'no-store' })
     .then(function (r) { return r.json(); })
     .then(function (data) {
@@ -412,7 +412,7 @@ function currentDate() {
 
 // Особые даты открытия: окошко дня 19 открывается уже 18 декабря
 // (мастер-класс 19-го в 14:30 — чтобы она заранее знала о нём)
-const UNLOCK_OVERRIDE = { 19: 18 };
+const UNLOCK_OVERRIDE = { 18: 17, 19: 18 };
 
 function getUnlockDate(day) {
   return new Date(YEAR, 11, UNLOCK_OVERRIDE[day] || day);
