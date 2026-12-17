@@ -13,7 +13,7 @@
 <title>Адвент-календарь</title>
 <script>
 (function () {
-  var CURRENT_VERSION = "1797495067";
+  var CURRENT_VERSION = "1797495776";
   fetch('version.json?t=' + Date.now(), { cache: 'no-store' })
     .then(function (r) { return r.json(); })
     .then(function (data) {
@@ -360,7 +360,7 @@ const TOTAL_DAYS = LAST_DAY - FIRST_DAY + 1; // 14
 // Чтобы добавить фото/видео: type: "photo" или "video", mediaUrl: "media/day23.jpg"
 const GIFTS = {
   // Пт 18 — первый день календаря
-  18: { title: "Свеча и ложка Zara Home", caption: "Любимому хомяку для обуючивания 🐹🕯️" },
+  18: { type: "photo", mediaUrl: "media/day18.jpg", title: "Свеча и ложка Zara Home", caption: "Любимому хомяку для обуючивания 🐹🕯️" },
   // Сб 19 — мастер-класс 19-го с 14:30 до 16:00; окошко открывается уже 18-го (UNLOCK_OVERRIDE)
   19: { type: "photo", mediaUrl: "media/day19.jpg", title: "Мастер-класс: ёлочные игрушки", caption: "19 декабря с 14:30 до 16:00 лепим ёлочные игрушки из глины — вдвоём! Украсим наш Новый год своими руками 🎄\nАдрес — у меня, просто будь готова." },
   // Вс 20 — утро выходного
