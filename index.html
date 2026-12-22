@@ -13,7 +13,7 @@
 <title>Адвент-календарь</title>
 <script>
 (function () {
-  var CURRENT_VERSION = "1797922017";
+  var CURRENT_VERSION = "1797922026";
   fetch('version.json?t=' + Date.now(), { cache: 'no-store' })
     .then(function (r) { return r.json(); })
     .then(function (data) {
@@ -386,7 +386,7 @@ const GIFTS = {
   // Ср 30 — ТЕКСТ СТИХОТВОРЕНИЯ ЕЩЁ НУЖНО ВПИСАТЬ в caption
   30: { title: "Стихотворение", caption: "Эти строки я написал для тебя ✍️" },
   // Чт 31 — финал
-  31: { type: "photo", mediaUrl: "media/day24.jpg", title: "Шарм Pandora", caption: "Маленький шарм для твоего браслета — с наступающим праздником 💎✨" },
+  31: { type: "photo", mediaUrl: "media/day31.jpg", title: "Шарм Pandora", caption: "Маленький шарм для твоего браслета — с наступающим праздником 💎✨" },
 };
 
 function buildSurprises() {
